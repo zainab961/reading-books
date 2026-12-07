@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reading Books</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <a class="brand" href="#">Reading <span>Books</span></a>
+    <nav aria-label="Main">
+        <a href="#shop">Books</a>
+        <button id="open-cart">Cart <span id="count">0</span></button>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div>
+            <p class="eyebrow">THE BOOKSHOP</p>
+            <h1>Find your next<br>chapter.</h1>
+            <p>Browse fantasy, horror, mystery, and science fiction.</p>
+            <a class="button" href="#shop">Browse books ↓</a>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+            <img src="images/she-who-became-the-sun.jpg" alt="">
+            <img src="images/dune.jpg" alt="">
+            <img src="images/the-silent-patient.jpg" alt="">
+        </div>
+    </section>
+
+    <section class="shop" id="shop">
+        <div class="section-title">
+            <div>
+                <h2>Browse books</h2>
+                <p id="result" aria-live="polite">Loading books…</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <label>
+                Search
+                <input id="search" type="search" placeholder="Search by title or author">
+            </label>
+            <label>
+                Genre
+                <select id="category">
+                    <option value="">All genres</option>
+                </select>
+            </label>
+            <label>
+                Sort by
+                <select id="sort">
+                    <option value="featured">Featured</option>
+                    <option value="ascending">Price, low to high</option>
+                    <option value="descending">Price, high to low</option>
+                    <option value="name">Name, A–Z</option>
+                </select>
+            </label>
+            <label class="check">
+                <input type="checkbox" id="available"> In stock only
+            </label>
+        </div>
+
+        <div id="products" class="products"></div>
+    </section>
+</main>
+
+<footer>
+    <a class="brand" href="#">Reading <span>Books</span></a>
+    <span>Fantasy · Horror · Mystery · Science Fiction</span>
+</footer>
+
+<p id="toast" role="status" hidden></p>
+
+<dialog id="cart-dialog">
+    <div class="dialog-head">
+        <h2>Your cart</h2>
+        <button class="quiet close" aria-label="Close cart">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+    <div id="totals"></div>
+
+    <form id="checkout">
+        <h3>Delivery details</h3>
+        <label>
+            Full name
+            <input name="name" required maxlength="120" autocomplete="name">
+        </label>
+        <label>
+            Email
+            <input name="email" type="email" required maxlength="254" autocomplete="email">
+        </label>
+        <label>
+            Delivery address
+            <textarea name="address" required maxlength="600" autocomplete="street-address"></textarea>
+        </label>
+        <p>Payment is due on delivery.</p>
+        <button type="submit">Place order</button>
+    </form>
+
+    <p class="error" id="cart-message" role="status"></p>
+    <div id="receipt" role="status" hidden></div>
+</dialog>
+
+<dialog id="admin-dialog">
+    <div class="dialog-head">
+        <h2>Store admin</h2>
+        <button class="quiet close" aria-label="Close admin">×</button>
+    </div>
+
+    <form id="login">
+        <label>
+            Admin password
+            <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <button>Sign in</button>
+    </form>
+
+    <section id="dashboard" hidden>
+        <button id="logout" class="quiet">Sign out</button>
+
+        <h3>Inventory</h3>
+        <div id="inventory"></div>
+
+        <form id="product-form">
+            <h3 id="form-title">Add a book</h3>
+            <input type="hidden" name="id">
+            <input type="hidden" name="originalStock">
+            <label>
+                Book title
+                <input name="name" required maxlength="120">
+            </label>
+            <label>
+                Genre
+                <input name="category" required maxlength="60">
+            </label>
+            <label>
+                Author and description
+                <textarea name="description" required maxlength="800"></textarea>
+            </label>
+            <label>
+                Image URL or included path
+                <input name="image" required maxlength="1000" placeholder="https://… or images/dune.jpg">
+            </label>
+            <div class="pair">
+                <label>
+                    Price ($)
+                    <input name="price" type="number" min="0.01" max="100000" step=".01" required>
+                </label>
+                <label>
+                    Stock
+                    <input name="stock" type="number" min="0" max="999999" step="1" required>
+                </label>
+            </div>
+            <button>Save book</button>
+            <button class="quiet" id="reset-product" type="button" hidden>Cancel edit</button>
+        </form>
+
+        <h3>Recent orders</h3>
+        <div id="orders"></div>
+    </section>
+
+    <p id="admin-message" role="status"></p>
+</dialog>
+</body>
+</html>
